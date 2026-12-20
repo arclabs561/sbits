@@ -49,6 +49,10 @@ class BitVector:
         """Number of set bits in the entire vector."""
         ...
 
+    def heap_bytes(self) -> int:
+        """Heap memory usage in bytes."""
+        ...
+
     def to_numpy(self) -> NDArray[np.bool_]:
         """Export all bits as a numpy boolean array."""
         ...
@@ -59,9 +63,10 @@ class BitVector:
 
     @classmethod
     def from_bytes(cls, data: bytes) -> "BitVector":
-        """Deserialize from bytes produced by ``to_bytes()``."""
+        """Deserialize from bytes produced by to_bytes()."""
         ...
 
+    def len(self) -> int: ...
     def __len__(self) -> int: ...
     def __getitem__(self, i: int) -> bool: ...
     def __iter__(self) -> Iterator[bool]: ...
@@ -94,6 +99,30 @@ class EliasFano:
         """Return True if the value is present (linear scan)."""
         ...
 
+    def successor(self, target: int) -> int:
+        """Return the smallest value >= target, or None."""
+        ...
+
+    def predecessor(self, target: int) -> int:
+        """Return the largest value <= target, or None."""
+        ...
+
+    def next_geq(self, target: int) -> int:
+        """Alias for successor (standard IR name)."""
+        ...
+
+    def rank(self, target: int) -> int:
+        """Return the number of encoded values strictly less than target."""
+        ...
+
+    def heap_bytes(self) -> int:
+        """Return the heap memory usage in bytes."""
+        ...
+
+    def universe_size(self) -> int:
+        """Return the universe size used to build this structure."""
+        ...
+
     def to_numpy(self) -> NDArray[np.uint64]:
         """Export all values as a numpy uint64 array."""
         ...
@@ -104,7 +133,7 @@ class EliasFano:
 
     @classmethod
     def from_bytes(cls, data: bytes) -> "EliasFano":
-        """Deserialize from bytes produced by ``to_bytes()``."""
+        """Deserialize from bytes produced by to_bytes()."""
         ...
 
     def len(self) -> int: ...
@@ -138,13 +167,29 @@ class PartitionedEliasFano:
         """Return the value at index i. O(1) time."""
         ...
 
+    def universe_size(self) -> int:
+        """Return the universe size used to build this structure."""
+        ...
+
+    def block_size(self) -> int:
+        """Return the maximum number of values per block."""
+        ...
+
+    def num_blocks(self) -> int:
+        """Return the number of blocks."""
+        ...
+
+    def heap_bytes(self) -> int:
+        """Return the heap memory usage in bytes."""
+        ...
+
     def to_bytes(self) -> bytes:
         """Serialize to a stable binary encoding."""
         ...
 
     @classmethod
     def from_bytes(cls, data: bytes) -> "PartitionedEliasFano":
-        """Deserialize from bytes produced by ``to_bytes()``."""
+        """Deserialize from bytes produced by to_bytes()."""
         ...
 
     def len(self) -> int: ...
@@ -182,6 +227,28 @@ class WaveletTree:
         """Return the symbol at index i. O(log(sigma)) time."""
         ...
 
+    def get(self, i: int) -> int | None:
+        """Return the symbol at index i, or None if out of bounds."""
+        ...
+
+    def sigma(self) -> int:
+        """Return the alphabet size."""
+        ...
+
+    def heap_bytes(self) -> int:
+        """Heap memory usage in bytes."""
+        ...
+
+    def to_bytes(self) -> bytes:
+        """Serialize to a stable binary encoding."""
+        ...
+
+    @classmethod
+    def from_bytes(cls, data: bytes) -> "WaveletTree":
+        """Deserialize from bytes produced by to_bytes()."""
+        ...
+
+    def len(self) -> int: ...
     def __len__(self) -> int: ...
     def __getitem__(self, i: int) -> int: ...
     def __repr__(self) -> str: ...

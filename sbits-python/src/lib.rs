@@ -113,6 +113,11 @@ impl BitVector {
         self.inner.rank1(self.inner.len())
     }
 
+    /// Heap memory usage in bytes.
+    fn heap_bytes(&self) -> usize {
+        self.inner.heap_bytes()
+    }
+
     /// Export all bits as a numpy boolean array.
     fn to_numpy<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
         let len = self.inner.len();
@@ -131,6 +136,10 @@ impl BitVector {
         let inner = sbits_core::BitVector::from_bytes(data)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
         Ok(Self { inner })
+    }
+
+    fn len(&self) -> usize {
+        self.inner.len()
     }
 
     fn __len__(&self) -> usize {
@@ -251,6 +260,21 @@ impl EliasFano {
         self.inner.next_geq(target)
     }
 
+    /// Return the number of encoded values strictly less than target.
+    fn rank(&self, target: u64) -> usize {
+        self.inner.rank(target)
+    }
+
+    /// Return the heap memory usage in bytes.
+    fn heap_bytes(&self) -> usize {
+        self.inner.heap_bytes()
+    }
+
+    /// Return the universe size used to build this structure.
+    pub fn universe_size(&self) -> u64 {
+        self.inner.universe_size()
+    }
+
     /// Export all values as a numpy uint64 array.
     fn to_numpy<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<u64>>> {
         let n = self.inner.len();
@@ -349,6 +373,26 @@ impl PartitionedEliasFano {
             .map_err(|e| PyIndexError::new_err(e.to_string()))
     }
 
+    /// Return the universe size used to build this structure.
+    fn universe_size(&self) -> u64 {
+        self.inner.universe_size()
+    }
+
+    /// Maximum number of values per block.
+    fn block_size(&self) -> usize {
+        self.inner.block_size()
+    }
+
+    /// Number of blocks.
+    fn num_blocks(&self) -> usize {
+        self.inner.num_blocks()
+    }
+
+    /// Heap memory usage in bytes.
+    fn heap_bytes(&self) -> usize {
+        self.inner.heap_bytes()
+    }
+
     /// Serialize to bytes for persistence or pickle support.
     fn to_bytes(&self) -> Vec<u8> {
         self.inner.to_bytes()
@@ -437,6 +481,21 @@ impl WaveletTree {
         self.inner.access(i)
     }
 
+    /// Return the symbol at index i, or None if out of bounds.
+    fn get(&self, i: usize) -> Option<u32> {
+        self.inner.get(i)
+    }
+
+    /// Return the alphabet size.
+    fn sigma(&self) -> u32 {
+        self.inner.sigma()
+    }
+
+    /// Heap memory usage in bytes.
+    fn heap_bytes(&self) -> usize {
+        self.inner.heap_bytes()
+    }
+
     /// Serialize to bytes for persistence or pickle support.
     fn to_bytes(&self) -> Vec<u8> {
         self.inner.to_bytes()
@@ -448,6 +507,10 @@ impl WaveletTree {
         let inner = sbits_core::WaveletTree::from_bytes(data)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
         Ok(Self { inner })
+    }
+
+    fn len(&self) -> usize {
+        self.inner.len()
     }
 
     fn __len__(&self) -> usize {
