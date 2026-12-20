@@ -67,6 +67,31 @@ def test_elias_fano_negative_index():
     assert ef[-3] == 10
 
 
+def test_elias_fano_presuccessor():
+    values = [10, 20, 30, 100, 1000]
+    ef = EliasFano(values)
+    for v, w in zip(values, values[1:]):
+        assert ef.predecessor(w) == w
+        assert ef.predecessor(w-1) == v
+        assert ef.predecessor(w+1) == w
+        assert ef.successor(v) == v
+        assert ef.successor(v+1) == w
+        assert ef.successor(v-1) == v
+    assert ef.predecessor(9) is None
+    assert ef.predecessor(1001) == 1000
+    assert ef.successor(9) == 10
+    assert ef.successor(1001) is None
+
+
+def test_elias_fano_rank():
+    values = [10, 20, 30, 100, 1000]
+    ef = EliasFano(values)
+    for v, w in zip(values, values[1:]):
+        assert ef[ef.rank(v)] == v
+        assert ef[ef.rank(v-1)] == v
+        assert ef[ef.rank(v+1)] == w
+
+
 def test_wavelet_tree_rank_select():
     data = [3, 1, 2, 0, 3, 0, 1, 2]
     wt = WaveletTree(data, sigma=4)
